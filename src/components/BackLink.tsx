@@ -10,7 +10,7 @@ export function BackLink({ to, label }: BackLinkProps) {
   return (
     <Link
       to={to}
-      className="mb-6 inline-flex items-center gap-2 rounded-lg text-sm text-slate-400 transition hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
+      className="mb-6 inline-flex items-center gap-2 rounded-lg text-sm text-slate-400 transition hover:text-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300"
     >
       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       {label}

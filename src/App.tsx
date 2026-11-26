@@ -9,6 +9,7 @@ import { RepositoryOverview } from "./pages/RepositoryOverview";
 import { CodebaseChat } from "./pages/CodebaseChat";
 import { FeatureImpact } from "./pages/FeatureImpact";
 import { RepositoryStructure } from "./pages/RepositoryStructure";
+import { SettingsPage } from "./pages/Settings";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
             <Route index element={<Dashboard />} />
+            <Route path="/settings" element={<SettingsPage />} />
             <Route path="/repositories/new" element={<AddRepository />} />
             <Route path="/repositories/:id" element={<RepositoryOverview />} />
             <Route path="/repositories/:id/chat" element={<CodebaseChat />} />

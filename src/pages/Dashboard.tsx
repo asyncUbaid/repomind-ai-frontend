@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { GitBranch, Plus, SearchCheck, Trash2 } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Braces, GitBranch, MessageSquareText, Plus, SearchCheck, Sparkles, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ErrorState, LoadingState } from "../components/States";
 import { deleteRepository, listRepositories } from "../services/repositories";
@@ -39,35 +39,109 @@ export function Dashboard() {
     }
   }
 
-  if (loading) return <div className="p-8"><LoadingState /></div>;
-  if (error) return <div className="p-8"><ErrorState message={error} /></div>;
+  if (loading) return <div className="p-8 md:p-12"><LoadingState /></div>;
+  if (error) return <div className="p-8 md:p-12"><ErrorState message={error} /></div>;
+
+  const indexedCount = repos.filter((repo) => repo.status === "completed").length;
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-6xl p-6 md:p-10">
+    <div className="page-wrap mx-auto w-full min-w-0 max-w-7xl px-5 py-7 sm:px-8 md:px-10 md:py-10">
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div><p className="text-sm text-cyan-400">Workspace</p><h1 className="mt-1 text-3xl font-semibold">Dashboard</h1></div>
-        <Link to="/repositories/new" className="flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-medium text-cyan-950"><Plus className="h-4 w-4" />Add repository</Link>
+        <div>
+          <p className="eyebrow"><span className="status-dot" /> YOUR WORKSPACE</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-[2rem]">Good to see you<span className="text-teal-300">.</span></h1>
+          <p className="mt-2 text-sm text-slate-400">A clearer view of everything you’re building.</p>
+        </div>
+        <Link to="/repositories/new" className="primary-button">
+          <Plus className="h-4 w-4" /> Connect repository
+        </Link>
       </header>
-      {actionError && <div className="mb-5"><ErrorState message={actionError} /></div>}
-      <section className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-slate-800 bg-panel p-5"><GitBranch className="h-5 w-5 text-cyan-400" /><p className="mt-5 text-3xl font-semibold">{repos.length}</p><p className="text-sm text-slate-400">Repositories</p></div>
-        <div className="rounded-xl border border-slate-800 bg-panel p-5"><SearchCheck className="h-5 w-5 text-violet-400" /><p className="mt-5 text-3xl font-semibold">{repos.filter(r => r.status === "completed").length}</p><p className="text-sm text-slate-400">Indexed</p></div>
-        <div className="rounded-xl border border-slate-800 bg-panel p-5"><p className="text-violet-400">Conversation</p><p className="mt-5 text-3xl font-semibold">{conversations.length}</p><p className="text-sm text-slate-400">Recent chats</p></div>
+
+      <section className="hero-panel relative mb-7 overflow-hidden rounded-3xl p-6 sm:p-8 lg:p-10">
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="relative z-10 max-w-2xl">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-200/15 bg-teal-200/[0.06] px-3 py-1.5 text-xs font-medium text-teal-100">
+            <Sparkles className="h-3.5 w-3.5" /> Your AI codebase companion
+          </div>
+          <h2 className="max-w-xl text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+            Understand your code,<br className="hidden sm:block" /> not just read it.
+          </h2>
+          <p className="mt-3 max-w-lg text-sm leading-6 text-slate-300/75">
+            Connect a repository to chat with your code, map its structure, and explore the impact of what you want to build.
+          </p>
+          <Link to="/repositories/new" className="secondary-button mt-6">
+            Get started <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="hero-orbit" aria-hidden="true">
+          <span className="orbit-ring orbit-ring-one" />
+          <span className="orbit-ring orbit-ring-two" />
+          <span className="orbit-core"><Braces className="h-8 w-8" /></span>
+          <span className="orbit-node orbit-node-one"><GitBranch className="h-4 w-4" /></span>
+          <span className="orbit-node orbit-node-two"><Sparkles className="h-4 w-4" /></span>
+        </div>
       </section>
-      <section className="mt-8 min-w-0">
-        <h2 className="text-lg font-semibold">Recent repositories</h2>
+
+      {actionError && <div className="mb-5"><ErrorState message={actionError} /></div>}
+
+      <section className="mb-9 grid gap-3 sm:grid-cols-3">
+        <div className="metric-card">
+          <div className="flex items-center justify-between">
+            <span className="metric-icon text-teal-200"><GitBranch className="h-[18px] w-[18px]" /></span>
+            <ArrowUpRight className="h-4 w-4 text-slate-600" />
+          </div>
+          <p className="mt-5 text-3xl font-semibold tracking-tight">{repos.length}</p>
+          <p className="mt-1 text-sm text-slate-400">Connected repositories</p>
+        </div>
+        <div className="metric-card">
+          <div className="flex items-center justify-between">
+            <span className="metric-icon text-sky-200"><SearchCheck className="h-[18px] w-[18px]" /></span>
+            <span className="flex items-center gap-1 text-[11px] text-emerald-300"><ArrowUpRight className="h-3 w-3" /> Ready</span>
+          </div>
+          <p className="mt-5 text-3xl font-semibold tracking-tight">{indexedCount}<span className="ml-1 text-lg font-normal text-slate-500">/ {repos.length}</span></p>
+          <p className="mt-1 text-sm text-slate-400">Repositories indexed</p>
+        </div>
+        <div className="metric-card">
+          <div className="flex items-center justify-between">
+            <span className="metric-icon text-violet-200"><MessageSquareText className="h-[18px] w-[18px]" /></span>
+            <ArrowDownRight className="h-4 w-4 text-slate-600" />
+          </div>
+          <p className="mt-5 text-3xl font-semibold tracking-tight">{conversations.length}</p>
+          <p className="mt-1 text-sm text-slate-400">Recent conversations</p>
+        </div>
+      </section>
+
+      <section className="min-w-0">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="eyebrow">YOUR CODEBASES</p>
+            <h2 className="mt-1 text-lg font-semibold tracking-tight">Recent repositories</h2>
+          </div>
+          {repos.length > 0 && <span className="text-xs text-slate-500">{repos.length} total</span>}
+        </div>
+
         {repos.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">No repositories connected yet.</div>
+          <div className="empty-panel rounded-2xl px-6 py-12 text-center sm:py-16">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.035] text-teal-200">
+              <GitBranch className="h-5 w-5" />
+            </span>
+            <h3 className="mt-4 font-medium text-slate-100">Your workspace is ready</h3>
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-400">Connect your first GitHub repository and let RepoMind map the code behind it.</p>
+            <Link to="/repositories/new" className="primary-button mt-5"><Plus className="h-4 w-4" /> Add your first repository</Link>
+          </div>
         ) : (
-          <div className="mt-4 grid min-w-0 grid-cols-1 gap-3">
-            {repos.slice(0, 6).map(repo => (
-              <div key={repo.id} className="flex w-full min-w-0 items-center gap-3 rounded-xl border border-slate-800 bg-panel px-5 py-4 hover:border-slate-600">
-                <Link to={`/repositories/${repo.id}`} className="flex min-w-0 flex-1 items-center justify-between gap-4">
+          <div className="grid min-w-0 grid-cols-1 gap-3">
+            {repos.slice(0, 6).map((repo) => (
+              <div key={repo.id} className="repo-row group flex w-full min-w-0 items-center gap-3 rounded-2xl px-4 py-4 sm:px-5">
+                <Link to={`/repositories/${repo.id}`} className="flex min-w-0 flex-1 items-center gap-4">
+                  <span className="repo-icon"><Braces className="h-[18px] w-[18px]" /></span>
                   <div className="min-w-0 flex-1">
-                    <p className="break-words font-medium">{repo.full_name}</p>
-                    <p className="mt-1 line-clamp-2 break-words text-sm text-slate-500">{repo.description || "No description"}</p>
+                    <p className="break-words font-medium text-slate-100 transition-colors group-hover:text-teal-100">{repo.full_name}</p>
+                    <p className="mt-1 line-clamp-1 break-words text-sm text-slate-500">{repo.description || "No description provided"}</p>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs ${repo.status === "completed" ? "bg-emerald-400/10 text-emerald-300" : "bg-slate-700 text-slate-300"}`}>{repo.status}</span>
+                  <span className={`status-pill shrink-0 ${repo.status === "completed" ? "status-pill-ready" : "status-pill-pending"}`}>
+                    <span className="status-dot" />{repo.status === "completed" ? "Indexed" : repo.status}
+                  </span>
                 </Link>
                 <button
                   type="button"
@@ -75,7 +149,7 @@ export function Dashboard() {
                   aria-label={`Remove ${repo.full_name}`}
                   disabled={deletingId === repo.id}
                   onClick={() => removeRepository(repo)}
-                  className="rounded-lg p-2 text-slate-500 hover:bg-red-400/10 hover:text-red-300 disabled:opacity-50"
+                  className="rounded-xl p-2 text-slate-600 transition-colors hover:bg-red-400/10 hover:text-red-300 disabled:opacity-50"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

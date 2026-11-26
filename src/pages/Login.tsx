@@ -1,6 +1,6 @@
 import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BrainCircuit } from "lucide-react";
+import { ArrowRight, BrainCircuit, Sparkles } from "lucide-react";
 import { login } from "../services/auth";
 import { ErrorState } from "../components/States";
 
@@ -22,15 +22,27 @@ export function Login() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ink px-6 text-slate-100">
-      <form onSubmit={submit} className="w-full max-w-md rounded-2xl border border-slate-800 bg-panel p-8">
-        <BrainCircuit className="mb-5 h-9 w-9 text-cyan-400" />
-        <h1 className="text-2xl font-semibold">Sign in to RepoMind</h1>
+    <main className="auth-layout flex min-h-screen items-center justify-center px-5 py-10 text-slate-100 sm:px-8">
+      <div className="auth-glow" aria-hidden="true" />
+      <form onSubmit={submit} className="auth-card relative z-10 w-full max-w-md rounded-3xl p-7 sm:p-9">
+        <Link to="/" className="mb-9 inline-flex items-center gap-2.5">
+          <span className="brand-mark"><BrainCircuit className="h-5 w-5" /></span>
+          <span className="text-sm font-semibold tracking-tight">RepoMind<span className="text-teal-300">.ai</span></span>
+        </Link>
+        <div className="mb-4 flex w-fit items-center gap-2 rounded-full border border-teal-200/10 bg-teal-200/[0.05] px-3 py-1.5 text-[11px] font-medium text-teal-100">
+          <Sparkles className="h-3.5 w-3.5" /> AI-powered code intelligence
+        </div>
+        <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
+        <p className="mt-2 text-sm text-slate-400">Sign in to pick up where you left off.</p>
         {error && <div className="mt-5"><ErrorState message={error} /></div>}
-        <label className="mt-6 block text-sm text-slate-300">Email<input className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-        <label className="mt-4 block text-sm text-slate-300">Password<input className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
-        <button className="mt-6 w-full rounded-lg bg-cyan-500 px-4 py-2.5 font-medium text-cyan-950 hover:bg-cyan-400">Sign in</button>
-        <p className="mt-5 text-center text-sm text-slate-400">No account? <Link className="text-cyan-400" to="/register">Create one</Link></p>
+        <label className="mt-7 block text-xs font-medium text-slate-300">Email address
+          <input className="auth-input mt-2 w-full rounded-xl px-3.5 py-3 text-sm" type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </label>
+        <label className="mt-4 block text-xs font-medium text-slate-300">Password
+          <input className="auth-input mt-2 w-full rounded-xl px-3.5 py-3 text-sm" type="password" autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </label>
+        <button className="primary-button mt-6 w-full py-3">Sign in <ArrowRight className="h-4 w-4" /></button>
+        <p className="mt-6 text-center text-sm text-slate-500">New to RepoMind? <Link className="font-medium text-teal-200 hover:text-teal-100" to="/register">Create an account</Link></p>
       </form>
     </main>
   );

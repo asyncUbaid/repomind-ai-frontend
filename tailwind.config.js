@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#0b1020",
-        panel: "#11182a",
+        ink: "#080d13",
+        panel: "#111920",
       },
     },
   },
